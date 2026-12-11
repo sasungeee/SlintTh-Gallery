@@ -1,0 +1,3 @@
+[submodule "theme"]
+	path = theme
+	url = ../SlintTh.git
