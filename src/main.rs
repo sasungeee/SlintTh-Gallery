@@ -80,40 +80,56 @@ accent-background = "#ce1963"
             );
         }
 
+        // The menu bar may be native or rendered above the tabs.
+        let selected = (0xb7, 0x67, 0x26);
+        let tab_top = pixels
+            .chunks_exact(760)
+            .position(|row| {
+                let p = row[120];
+                (p.r, p.g, p.b) == selected
+            })
+            .expect("selected tab missing")
+            - 3; // Two pixels of inset and one pixel of border.
+
         // Sample blank space in each tab header, away from the title and border.
         let tab_colors = |frame: &[slint::Rgb8Pixel]| {
-            [180, 470, 710].map(|x| {
-                let p = frame[14 * 760 + x];
+            [140, 325, 500, 710].map(|x| {
+                let p = frame[(tab_top + 14) * 760 + x];
                 (p.r, p.g, p.b)
             })
         };
-        let selected = (0xb7, 0x67, 0x26);
         let inactive = (0x42, 0x62, 0x8b);
         let hovered = (0x57, 0x9b, 0x6a);
-        assert_eq!(tab_colors(&pixels), [selected, inactive, inactive]);
+        assert_eq!(
+            tab_colors(&pixels),
+            [selected, inactive, inactive, inactive]
+        );
         // With a closed contour the selected tab cuts away both left corners.
         // Switching pages leaves the same points inside the square inactive tab.
         let left_edge = |frame: &[slint::Rgb8Pixel]| {
             [(3, 4), (10, 16), (3, 27)].map(|(x, y)| {
-                let p = frame[y * 760 + x];
+                let p = frame[(tab_top + y) * 760 + x];
                 (p.r, p.g, p.b)
             })
         };
         let surface = (0x19, 0x31, 0x42);
         assert_eq!(left_edge(&pixels), [surface, selected, surface]);
-        let position = slint::LogicalPosition::new(470., 14.);
+        let position = slint::LogicalPosition::new(325., (tab_top + 14) as f32);
         gallery
             .window()
             .dispatch_event(slint::platform::WindowEvent::PointerMoved { position });
         assert!(window.draw_if_needed(|r| {
             r.render(&mut pixels, 760);
         }));
-        assert_eq!(tab_colors(&pixels), [selected, hovered, inactive]);
+        assert_eq!(tab_colors(&pixels), [selected, hovered, inactive, inactive]);
         gallery.set_page(1);
         assert!(window.draw_if_needed(|r| {
             r.render(&mut pixels, 760);
         }));
-        assert_eq!(tab_colors(&pixels), [inactive, selected, inactive]);
+        assert_eq!(
+            tab_colors(&pixels),
+            [inactive, selected, inactive, inactive]
+        );
         assert_eq!(left_edge(&pixels), [inactive; 3]);
         gallery.set_page(0);
         assert!(window.draw_if_needed(|r| {
@@ -166,7 +182,7 @@ accent-background = "#ce1963"
                 .dispatch_event(slint::platform::WindowEvent::PointerReleased { position, button });
         }
         let mut previous = pixels.clone();
-        for page in [1, 2] {
+        for page in [1, 2, 3] {
             gallery.set_page(page);
             assert!(window.draw_if_needed(|r| {
                 r.render(&mut pixels, 760);

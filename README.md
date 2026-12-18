@@ -1,6 +1,6 @@
 # SlintTh Gallery
 
-A Linux desktop application for previewing a SlintTh configuration on standard Slint widgets. The three tabs show enabled and disabled controls, interactive states, and data widgets. Use the mouse or keyboard to compare hover, press, selection and focus.
+A Linux desktop application for previewing a SlintTh configuration on standard Slint widgets. The first three tabs show enabled and disabled controls, interactive states, and data widgets. Use the mouse or keyboard to compare hover, press, selection and focus.
 
 ![Gallery showing enabled and disabled widgets](docs/gallery/controls.png)
 
@@ -27,7 +27,7 @@ cp -i examples/config.toml build/preview/SlintTh/config.toml
 XDG_CONFIG_HOME="$PWD/build/preview" cargo run --locked
 ```
 
-Edit the preview copy, close the window, then rerun the last command. Both examples use the same keys and values. Only global settings are active initially. [English config](examples/config.toml) · [Русский конфиг](examples/config.ru.toml)
+Edit the preview copy, close the window, then rerun the last command. Both examples use the same keys and values. Only global settings are active initially. [English config](examples/config.toml) · [Russian config](examples/config.ru.toml)
 
 For example, uncomment `[widgets.TabWidget]`, set `tab-detached = true`, `selected-radius = 16` and `inactive-radius = 0`, then switch pages to see the rounded outline move with the selection.
 
@@ -35,4 +35,10 @@ For example, uncomment `[widgets.TabWidget]`, set `tab-detached = true`, `select
 
 The Rust entry point is in `src/main.rs`. Edit `ui/gallery.slint` to change the layout and run `cargo test --locked` to render the gallery headlessly and exercise widget interactions. The `theme/` submodule pins the SDK source. When updating that dependency, refresh both TOML examples from `theme/examples/` and rebuild its SDK in a fresh directory.
 
-Original gallery code uses the [BSD 3-Clause License](LICENSE).
+## License
+
+The original gallery sources retain their [BSD-3-Clause license](LICENSE). The complete application with SlintTh and Slint 1.18.1 is distributed under [GPL-3.0-only](COPYING). **Help → About** displays the legal notice and Slint’s official `AboutSlint` widget.
+
+When distributing a build, include `COPYING`, `LICENSE`, the [theme notices](theme/NOTICE), its retained BSD terms and applicable dependency notices. Offer the complete corresponding source alongside downloads, including the pinned theme submodule, patched SDK sources, dependencies and build scripts. See [theme distribution instructions](theme/README.md#licensing-and-distribution).
+
+![About page with the Made with Slint badge](docs/gallery/about.png)

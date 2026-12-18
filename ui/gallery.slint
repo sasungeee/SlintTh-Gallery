@@ -1,5 +1,5 @@
 // slintth: use SlintTh
-import { Button, CheckBox, ComboBox, DatePickerPopup, GroupBox, HorizontalBox, LineEdit,
+import { AboutSlint, Button, CheckBox, ComboBox, DatePickerPopup, GroupBox, HorizontalBox, LineEdit,
     Palette, ProgressIndicator, RadioGroup, Slider, SpinBox, Spinner,
     StandardListView, StandardTableView, Switch, TabWidget, TextEdit, TimePickerPopup,
     VerticalBox } from "std-widgets.slint";
@@ -7,87 +7,125 @@ import { Button, CheckBox, ComboBox, DatePickerPopup, GroupBox, HorizontalBox, L
 component SampleColumn inherits VerticalBox {
     in property <bool> interactive: true;
     private property <int> saves;
-    Text { text: root.interactive ? "Доступные" : "Недоступные"; }
-    LineEdit { enabled: root.interactive; placeholder-text: "Название проекта"; }
-    Switch { enabled: root.interactive; checked: !root.interactive; text: "Уведомления"; }
-    CheckBox { enabled: root.interactive; checked: true; text: "Сохранять историю"; }
+    Text { text: root.interactive ? "Enabled" : "Disabled"; }
+    LineEdit { enabled: root.interactive; placeholder-text: "Project name"; }
+    Switch { enabled: root.interactive; checked: !root.interactive; text: "Notifications"; }
+    CheckBox { enabled: root.interactive; checked: true; text: "Keep history"; }
     level := Slider { enabled: root.interactive; value: root.interactive ? 60 : 35; maximum: 100; }
     ProgressIndicator { progress: level.value / 100; }
     SpinBox { enabled: root.interactive; value: 3; minimum: 1; maximum: 9; }
-    ComboBox { enabled: root.interactive; model: ["Вручную", "Ежедневно", "Еженедельно"]; }
+    ComboBox { enabled: root.interactive; model: ["Manually", "Daily", "Weekly"]; }
     Button { enabled: root.interactive; primary: true;
-        text: root.saves == 0 ? "Сохранить" : "Сохранено: " + root.saves;
+        text: root.saves == 0 ? "Save" : "Saved: " + root.saves;
         clicked => { root.saves += 1; }
     }
 }
 
 export component Gallery inherits Window {
-    title: "SlintTh — галерея";
+    title: "SlintTh Gallery";
     preferred-width: 760px;
     preferred-height: 540px;
     background: Palette.background;
 
     in-out property <int> page <=> tabs.current-index;
+    MenuBar {
+        Menu {
+            title: "Help";
+            MenuItem {
+                title: "About";
+                activated => { root.page = 3; }
+            }
+        }
+    }
+
     tabs := TabWidget {
         Tab {
-            title: "Элементы";
+            title: "Controls";
             HorizontalBox {
                 SampleColumn { }
                 SampleColumn { interactive: false; }
             }
         }
         Tab {
-            title: "Состояния";
+            title: "States";
             VerticalBox {
                 GroupBox {
-                    title: "Выбор";
+                    title: "Selection";
                     VerticalBox {
                         RadioGroup {
-                            RadioButton { text: "Обычный"; }
-                            RadioButton { text: "Компактный"; }
-                            RadioButton { text: "Недоступный"; enabled: false; }
+                            RadioButton { text: "Standard"; }
+                            RadioButton { text: "Compact"; }
+                            RadioButton { text: "Disabled"; enabled: false; }
                         }
                         HorizontalBox {
-                            CheckBox { text: "Выключено"; }
-                            CheckBox { text: "Включено"; checked: true; }
-                            Button { text: "Закрепить"; checkable: true; checked: true; }
+                            CheckBox { text: "Off"; }
+                            CheckBox { text: "On"; checked: true; }
+                            Button { text: "Pin"; checkable: true; checked: true; }
                         }
                     }
                 }
                 GroupBox {
-                    title: "Ход операции";
+                    title: "Progress";
                     HorizontalBox {
                         Spinner { indeterminate: true; }
                         ProgressIndicator { indeterminate: true; }
                     }
                 }
-                LineEdit { text: "Только для чтения"; read-only: true; }
-                TextEdit { text: "Проверьте шрифт, курсор и выделение текста."; }
+                LineEdit { text: "Read only"; read-only: true; }
+                TextEdit { text: "Try selecting text and moving the cursor."; }
             }
         }
         Tab {
-            title: "Данные";
+            title: "Data";
             VerticalBox {
-                StandardListView { model: [{text: "Черновик"}, {text: "На проверке"}, {text: "Готово"}]; }
+                StandardListView { model: [{text: "Draft"}, {text: "In review"}, {text: "Done"}]; }
                 StandardTableView {
-                    columns: [{title: "Файл"}, {title: "Состояние"}];
-                    rows: [[{text: "config.toml"}, {text: "Загружен"}],
-                           [{text: "gallery.slint"}, {text: "Открыт"}]];
+                    columns: [{title: "File"}, {title: "Status"}];
+                    rows: [[{text: "config.toml"}, {text: "Loaded"}],
+                           [{text: "gallery.slint"}, {text: "Open"}]];
                 }
                 HorizontalBox {
-                    Button { text: "Выбрать дату"; clicked => { date-picker.show(); } }
-                    Button { text: "Выбрать время"; clicked => { time-picker.show(); } }
+                    Button { text: "Pick a date"; clicked => { date-picker.show(); } }
+                    Button { text: "Pick a time"; clicked => { time-picker.show(); } }
                     Text { text: root.selection; vertical-alignment: center; }
+                }
+            }
+        }
+        Tab {
+            title: "About";
+            VerticalBox {
+                alignment: center;
+                spacing: 12px;
+                Text {
+                    text: "SlintTh Gallery";
+                    font-size: 24px;
+                    font-weight: 600;
+                    horizontal-alignment: center;
+                }
+                Text {
+                    text: "Standard Slint widgets with the SlintTh theme";
+                    horizontal-alignment: center;
+                    wrap: word-wrap;
+                }
+                HorizontalLayout {
+                    alignment: center;
+                    AboutSlint { width: 280px; height: 120px; }
+                }
+                Text {
+                    text: "© 2026 SlintTh contributors\nYou may modify and redistribute this build under GPLv3.\nNo warranty. See the included COPYING file for the license.";
+                    horizontal-alignment: center;
+                    wrap: word-wrap;
                 }
             }
         }
     }
     private property <string> selection;
     date-picker := DatePickerPopup {
-        accepted(value) => { root.selection = value.day + "." + value.month + "." + value.year; }
+        accepted(value) => { root.selection = value.year + "-" + (value.month < 10 ? "0" : "") + value.month
+                + "-" + (value.day < 10 ? "0" : "") + value.day; }
     }
     time-picker := TimePickerPopup {
         use-24-hour-format: true;
-        accepted(value) => { root.selection = value.hour + " ч " + value.minute + " мин"; }
+        accepted(value) => { root.selection = value.hour + ":" + (value.minute < 10 ? "0" : "") + value.minute; }
     }
 }
