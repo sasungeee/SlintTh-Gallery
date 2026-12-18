@@ -6,7 +6,7 @@ A Linux desktop application for previewing a SlintTh configuration on standard S
 
 ## Download and run
 
-Install Git, Python 3.12+, GNU patch, Rust 1.92+ and the Linux windowing dependencies for Slint's winit backend. Clone with submodules to fetch the exact theme revision used by this application:
+Install Git, Python 3.12+, Rust 1.92+ and the Linux windowing dependencies for Slint's winit backend. Clone with submodules to fetch the exact theme revision used by this application:
 
 ```sh
 git clone --recurse-submodules https://github.com/sasungeee/SlintTh-Gallery.git
@@ -37,8 +37,8 @@ The Rust entry point is in `src/main.rs`. Edit `ui/gallery.slint` to change the 
 
 ## License
 
-The original gallery sources retain their [BSD-3-Clause license](LICENSE). The complete application with SlintTh and Slint 1.18.1 is distributed under [GPL-3.0-only](COPYING). **Help → About** displays the legal notice and Slint’s official `AboutSlint` widget.
+The original gallery and [SlintTh](theme/LICENSE) code use [BSD-3-Clause](LICENSE). The desktop application integrates Slint 1.18.1 under [Slint Royalty-Free 2.0](https://slint.dev/legal/royalty-free/). **Help → About** displays the standard `AboutSlint` widget.
 
-When distributing a build, include `COPYING`, `LICENSE`, the [theme notices](theme/NOTICE), its retained BSD terms and applicable dependency notices. Offer the complete corresponding source alongside downloads, including the pinned theme submodule, patched SDK sources, dependencies and build scripts. See [theme distribution instructions](theme/README.md#licensing-and-distribution).
+Build the SDK locally. Distribute the application with the gallery and theme BSD notices, [theme modification notice](theme/NOTICE) and applicable dependency notices. Preserve upstream notices. Do not publish the prepared SDK or expose Slint APIs under these terms. See [theme distribution instructions](theme/README.md#licensing-and-distribution).
 
 ![About page with the Made with Slint badge](docs/gallery/about.png)
