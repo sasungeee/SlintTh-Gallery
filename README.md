@@ -39,6 +39,6 @@ The Rust entry point is in `src/main.rs`. Edit `ui/gallery.slint` to change the 
 
 SlintTh Gallery, including its source code, is licensed under [GPL-3.0-only](LICENSE). The application uses [SlintTh](theme/README.md#licensing-and-distribution) and Slint 1.18.1 under GPLv3. **Help → About** displays the copyright, license and warranty notice.
 
-Include the GPL, the [historical BSD notices](LICENSE-BSD-3-Clause), [theme notices](theme/NOTICE) and applicable dependency notices with releases. Offer complete corresponding source alongside binary downloads, including the pinned theme submodule, SDK sources, dependencies and build scripts.
+Include the GPL, [gallery notices](NOTICE), [theme notices](theme/NOTICE) and applicable dependency notices with releases. Offer complete corresponding source alongside binary downloads, including the pinned theme submodule, SDK sources, dependencies and build scripts.
 
 ![Gallery copyright and GPLv3 notice](docs/gallery/about.png)
