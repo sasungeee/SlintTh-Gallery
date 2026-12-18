@@ -1,5 +1,5 @@
 // slintth: use SlintTh
-import { AboutSlint, Button, CheckBox, ComboBox, DatePickerPopup, GroupBox, HorizontalBox, LineEdit,
+import { Button, CheckBox, ComboBox, DatePickerPopup, GroupBox, HorizontalBox, LineEdit,
     Palette, ProgressIndicator, RadioGroup, Slider, SpinBox, Spinner,
     StandardListView, StandardTableView, Switch, TabWidget, TextEdit, TimePickerPopup,
     VerticalBox } from "std-widgets.slint";
@@ -107,12 +107,8 @@ export component Gallery inherits Window {
                     horizontal-alignment: center;
                     wrap: word-wrap;
                 }
-                HorizontalLayout {
-                    alignment: center;
-                    AboutSlint { width: 280px; height: 120px; }
-                }
                 Text {
-                    text: "© 2026 SlintTh contributors\nGallery and SlintTh code: BSD-3-Clause\nSlint: Royalty-Free License 2.0";
+                    text: "© 2026 SlintTh contributors\nYou may modify and redistribute this software under GNU GPL version 3 only.\nThis software comes without warranty. See the included LICENSE file.";
                     horizontal-alignment: center;
                     wrap: word-wrap;
                 }
